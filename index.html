@@ -203,6 +203,7 @@ ol.how{margin:6px 0 0;padding-left:22px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @keyframes pop{0%{opacity:0}60%{opacity:1}}
 .new{animation:pop 1s ease-out both}
+.gw{display:grid;gap:8px;align-content:start}.gst{min-height:48px;font-size:16px}.bh{font-size:17px;font-weight:800;margin:20px 0 10px}.go{align-items:center}
 /* microphone */
 .sound .mic{background:var(--sun);color:var(--sunink)}.two{display:flex;gap:22px}
 .mb{position:relative;color:var(--sunink)}.w .mb,.lines .mb,.card .eg .mb{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--sun);border:0}.card .eg .mb{margin-left:auto}
@@ -4307,7 +4308,7 @@ ru:{lang:'Язык объяснений',level:'Твой уровень',lvl:'У
 checkB:'Не знаю. Проверить за 2 минуты',checkS:'Проверить свой уровень',checkQ:'Что это значит?',dunno:'Не знаю',checkR:'Тебе подойдёт уровень',checkOk:'Верных ответов',checkGo:'Выбрать уровень',checkNo:'Выбрать другой',goal:'Тема новых слов',goalHint:'С этих слов начнём. Тему можно сменить в любой момент.',bible:'Библия и собрание',bibleHint:'{b} дополнительных слов и фраз для встреч собрания, служения и чтения Библии',go:'Начать',
 today:'Сегодня',words:'Слова',notes:'Правила',settings:'Настройки',
 of:'из',wordsN:'слов и фраз',stitch:'Каждое слово — одна петля в узоре.',due:'На повторение',days:'Дней занятий',solid:'Знаю хорошо',
-start:'Начать занятие',min:'около 10 минут',minRev:'повторение',more:'Ещё одно занятие',goals:'Тема новых слов',topicH:'Для ежедневного занятия: сначала пойдут слова этой темы.',
+start:'Начать занятие',topS:'Начать: только эти слова',topR:'Повторить эти слова',bibL:'Уроки для конкретной цели',min:'около 10 минут',minRev:'повторение',more:'Ещё одно занятие',goals:'Тема новых слов',topicH:'Выбери тему и начни занятие только с её словами.',
 cans:'Мои цели',cansH:'Что ты хочешь уметь по-норвежски? Выбери цель и получи урок именно для неё.',cansAll:'Все цели A1 и A2',canT:'Что ты хочешь уметь?',canH:'Отметь, что уже получается, и выбери, чему хочешь научиться. Для каждой выбранной цели есть свой урок.',can2:'Уже умею',can1:'Хочу научиться',les:'Начать урок',les2:'Ещё один урок',les3:'Повторить урок',phr:'Слова и фразы',phrT:'Фразы',back:'На главную',
 cef:{A1:'A1: первые шаги',A2:'A2: повседневные ситуации'},cred:'Цели составлены по таблице самооценки Общеевропейской шкалы (CEFR), © Совет Европы. Формулировки упрощены.',skl:{ly:'Слушать',le:'Читать',sa:'Разговаривать',fo:'Рассказывать',sk:'Писать'},
 meetS:'Новая фраза. Послушай и повтори вслух.',gap:'Впиши пропущенное слово',gapL:'Послушай и впиши пропущенное слово',lisT:'Послушай и ответь на вопрос',docT:'Прочитай и ответь на вопрос',tellT:'Твой рассказ. Выбери то, что подходит тебе.',tellR:'Послушай свой рассказ и повтори каждую фразу вслух.',tellA:'Слушать всё',tellX:'Выбрать заново',memT:'Теперь расскажи всё вслух, глядя только на вопросы. Нужна подсказка? Нажми на вопрос.',formT:'Заполни бланк',letT:'Напиши сообщение: впиши пропущенные слова',hintW:'Показать слова',fixed:'Почти готово. Посмотри на исправления.',canQ:'Теперь у тебя получается?',yes:'Да, я это умею',no:'Пока не уверенно, повторю ещё раз',
@@ -4329,7 +4330,7 @@ uk:{lang:'Мова пояснень',level:'Твій рівень',lvl:'Ріве
 checkB:'Не знаю. Перевірити за 2 хвилини',checkS:'Перевірити свій рівень',checkQ:'Що це означає?',dunno:'Не знаю',checkR:'Тобі підійде рівень',checkOk:'Правильних відповідей',checkGo:'Вибрати рівень',checkNo:'Вибрати інший',goal:'Тема нових слів',goalHint:'Із цих слів почнемо. Тему можна змінити будь-коли.',bible:'Біблія і збір',bibleHint:'{b} додаткових слів і фраз для зібрань, служіння та читання Біблії',go:'Почати',
 today:'Сьогодні',words:'Слова',notes:'Правила',settings:'Налаштування',
 of:'із',wordsN:'слів і фраз',stitch:'Кожне слово — одна петля у візерунку.',due:'На повторення',days:'Днів занять',solid:'Знаю добре',
-start:'Почати заняття',min:'близько 10 хвилин',minRev:'повторення',more:'Ще одне заняття',goals:'Тема нових слів',topicH:'Для щоденного заняття: спочатку будуть слова цієї теми.',
+start:'Почати заняття',topS:'Почати: тільки ці слова',topR:'Повторити ці слова',bibL:'Уроки для конкретної мети',min:'близько 10 хвилин',minRev:'повторення',more:'Ще одне заняття',goals:'Тема нових слів',topicH:'Вибери тему й почни заняття тільки з її словами.',
 cans:'Мої цілі',cansH:'Що ти хочеш уміти норвезькою? Вибери мету й отримай урок саме для неї.',cansAll:'Усі цілі A1 і A2',canT:'Що ти хочеш уміти?',canH:'Познач, що вже виходить, і вибери, чого хочеш навчитися. Для кожної вибраної мети є свій урок.',can2:'Уже вмію',can1:'Хочу навчитися',les:'Почати урок',les2:'Ще один урок',les3:'Повторити урок',phr:'Слова і фрази',phrT:'Фрази',back:'На головну',
 cef:{A1:'A1: перші кроки',A2:'A2: щоденні ситуації'},cred:'Цілі складено за таблицею самооцінки Загальноєвропейських рекомендацій (CEFR), © Рада Європи. Формулювання спрощено.',skl:{ly:'Слухати',le:'Читати',sa:'Розмовляти',fo:'Розповідати',sk:'Писати'},
 meetS:'Нова фраза. Послухай і повтори вголос.',gap:'Впиши пропущене слово',gapL:'Послухай і впиши пропущене слово',lisT:'Послухай і дай відповідь на запитання',docT:'Прочитай і дай відповідь на запитання',tellT:'Твоя розповідь. Вибери те, що підходить тобі.',tellR:'Послухай свою розповідь і повтори кожну фразу вголос.',tellA:'Слухати все',tellX:'Вибрати знову',memT:'Тепер розкажи все вголос, дивлячись лише на запитання. Потрібна підказка? Натисни на запитання.',formT:'Заповни бланк',letT:'Напиши повідомлення: впиши пропущені слова',hintW:'Показати слова',fixed:'Майже готово. Подивися на виправлення.',canQ:'Тепер у тебе виходить?',yes:'Так, я це вмію',no:'Поки не впевнено, повторю ще раз',
@@ -4661,7 +4662,9 @@ function fill(s){if(s.o)return;if(s.k==='lis'||s.k==='doc')s.o=shuf([0,1,2]);if(
  if(s.k==='tiles'){const a=toks(w);let m=shuf(a.slice(1).map((x,i)=>i));if(m.every((v,i)=>v===i))m.reverse();s.o=m;s.a=[]}
  else s.o=shuf([s.id,...others(w)])}
 const again=(w,i)=>{const b=box(w);return step(w.id,b<=1?(i%2?'hear':'pick'):b===2?(i%2?'tiles':'rev'):i%2?'type':'tiles')};
-function begin(){const due=dueList().slice(0,14),fresh=newList(S.n),q=[];
+// k: one topic only. Its new words and what is due in it; when all of it is known, ten of its words as extra practice
+function begin(k){const l=W.filter(w=>w.g===k),due=(k?dueList().filter(w=>w.g===k):dueList()).slice(0,14),fresh=k?l.filter(w=>!S.p[w.id]).sort((a,b)=>rank(a)-rank(b)).slice(0,S.n):newList(S.n),q=[];
+ if(k&&!due.length&&!fresh.length)shuf(l).slice(0,10).forEach((w,i)=>q.push(again(w,i)));
  due.forEach((w,i)=>q.push(again(w,i)));
  for(let i=0;i<fresh.length;i+=4){const p=fresh.slice(i,i+4);p.forEach(w=>q.push({id:w.id,k:'meet'}));shuf(p).forEach((w,j)=>q.push(step(w.id,j%2?'hear':'pick')))}
  shuf(fresh).forEach((w,i)=>q.push({...step(w.id,i%3===2?'rev':'tiles'),last:1}));
@@ -4684,7 +4687,8 @@ function graded(s,ok){const w=s.id;if(!w)return;if(ses.rev.includes(w)&&!(w in s
  if(!ok&&(s.re||0)<2){const r={id:w,k:s.k,re:(s.re||0)+1};const at=ses.q.findIndex(x=>!x.id);ses.q.splice(at<0?ses.q.length:at,0,r)}}
 /* ---------- screens ---------- */
 const app=document.getElementById('app');
-const goalBtn=k=>{const l=W.filter(w=>w.g===k),n=l.filter(w=>box(w)>0).length;return`<button class="goal" data-a="goal" data-v="${k}" aria-pressed="${S.goal===k}"><b>${t().g[k]}</b><span class="small">${n} ${t().of} ${l.length}</span><span class="bar"><i style="width:${n/l.length*100}%"></i></span></button>`};
+// a topic; the chosen one gets its own start button: a lesson with only these words
+const goalBtn=k=>{const l=W.filter(w=>w.g===k),n=l.filter(w=>box(w)>0).length;return`<div class="gw"><button class="goal" data-a="goal" data-v="${k}" aria-pressed="${S.goal===k}"><b>${t().g[k]}</b><span class="small">${n} ${t().of} ${l.length}</span><span class="bar"><i style="width:${n/l.length*100}%"></i></span></button>${S.goal===k?`<button class="big sun gst" data-a="topic" data-v="${k}">${n<l.length?t().topS:t().topR}</button>`:''}</div>`};
 const sw=(a,on,h,p)=>`<button class="sw" role="switch" data-a="${a}" aria-checked="${on}"><span><b>${h}</b>${p?`<br><span class="small">${p}</span>`:''}</span><i></i></button>`;
 const langs=()=>`<div class="row"><button class="opt" data-a="lang" data-v="uk" lang="uk" aria-pressed="${S.lang==='uk'}">Українська</button><button class="opt" data-a="lang" data-v="ru" lang="ru" aria-pressed="${S.lang==='ru'}">Русский</button></div>`;
 const levels=()=>`<div class="row">${[200,500,1000,2000].map((n,i)=>i<TOP?`<button class="opt" data-a="lvl" data-v="${i+1}" aria-pressed="${S.lvl===i+1}">${i+1}<small>${n}</small></button>`:`<button class="opt" disabled>${i+1}<small>${t().soon}</small></button>`).join('')}</div>`;
@@ -4699,12 +4703,12 @@ home:()=>{const E=ofL('e',S.lvl),n=E.filter(w=>box(w)>0).length,B=ofL('b',S.lvl)
 return`<div class="field"><div class="wrap brand"><b lang="nb">Bli god i norsk</b><div class="seg" role="group" aria-label="${t().lang}">${[['uk','Українська'],['ru','Русский']].map(([k,n])=>`<button data-a="lang" data-v="${k}" lang="${k}" aria-pressed="${S.lang===k}">${n}</button>`).join('')}</div></div><div class="wrap hero"><div class="pic">${rose()}</div><div style="display:grid;gap:14px"><div><p class="lv"><b>${t().lvl} ${S.lvl}</b> <button class="link" data-a="nav" data-v="settings">${t().change}</button></p><p class="count">${n} <span>${t().of} ${E.length} ${S.lvl>1?t().newW:t().wordsN}</span></p>${S.bible?`<p style="margin-top:6px"><b>${bn}</b> ${t().of} ${B.length} · ${t().bible}</p>`:''}<p class="small" style="margin-top:6px">${t().stitch}</p></div>
 <div class="facts"><span>${t().due}: <b>${d}</b></span><span>${t().solid}: <b>${pool().filter(w=>box(w)>=3).length}</b></span><span>${t().days}: <b>${S.days.length}</b></span></div>
 ${up?`<div><p>${t().allNew}</p><button class="ghost" style="margin-top:8px;color:#fff" data-a="lvl" data-v="${S.lvl+1}">${t().goLvl} ${S.lvl+1}</button></div>`:''}
-${d||f?`<button class="big sun" data-a="start">${did&&!d?t().more:t().start}<br><span style="font-size:14px;font-weight:400">${f?t().min:t().minRev}</span></button>`:`<p>${t().nothing}</p>`}</div></div></div>
+${d||f?`<button class="big sun" data-a="start">${did&&!d?t().more:t().start}<br><span style="font-size:14px;font-weight:400">${f?t().min+' · '+t().g[S.goal]:t().minRev}</span></button>`:`<p>${t().nothing}</p>`}</div></div></div>
 <main class="wrap" style="width:100%">${!canStore?`<p class="warn" style="margin-top:18px">${t().noStore}</p>`:''}
 ${mine()}
 ${micHome()}
 <section class="sec"><h2>${t().goals}</h2><p class="small" style="margin:-6px 0 12px">${t().topicH}</p><div class="goals">${EG[S.lvl].map(goalBtn).join('')}</div></section>
-<section class="sec">${sw('bible',S.bible,t().bible,hint())}${S.bible?`<div class="goals" style="margin-top:8px">${BG[S.lvl].map(goalBtn).join('')}</div>`:''}</section></main>`},
+<section class="sec">${sw('bible',S.bible,t().bible,hint())}${S.bible?`<div class="goals" style="margin-top:8px">${BG[S.lvl].map(goalBtn).join('')}</div><h3 class="bh">${t().bibL}</h3><div class="goals">${C.filter(c=>c.b).map(c=>`<button class="goal go" data-a="lesson" data-v="${c.id}"><b>${c[S.lang]}</b><span aria-hidden="true">→</span></button>`).join('')}</div>`:''}</section></main>`},
 goals:()=>{const l=cl||(S.lvl<3?'A1':'A2'),A=seen().filter(c=>c.cef===l),part=(h,x)=>x.length?`<section class="sec"><h2 class="skh">${h}</h2><div class="cans">${x.map(c=>canCard(c,1)).join('')}</div></section>`:'';
 return`<main class="wrap page" style="width:100%"><button class="link" data-a="nav" data-v="home">← ${t().back}</button><h1>${t().canT}</h1><p style="max-width:620px">${t().canH}</p><div class="chips">${['A1','A2'].map(k=>`<button data-a="cl" data-v="${k}" aria-pressed="${l===k}">${t().cef[k]}</button>`).join('')}</div><p class="small">${t().can2}: ${A.filter(c=>cst(c.id)[1]===2).length} ${t().of} ${A.length}</p>
 ${Object.keys(SK).map(k=>part(SK[k]+t().skl[k],A.filter(c=>c.sk===k&&!c.b))).join('')}${part(t().bible,A.filter(c=>c.b))}<p class="small" style="margin-top:26px;max-width:620px">${t().cred}</p></main>`},
@@ -4815,7 +4819,7 @@ lesson:v=>{ses=beginC(v);const [n,st,d]=cst(v);if(!st)S.c[v]=[n,1,d];save();draw
 topt:v=>{const s=ses.q[ses.i];if(s.r)return;s.c=+v;s.r=s.c===0?'ok':'no';draw();document.querySelector('.foot .big').focus({preventScroll:true})},
 tellp:v=>{const s=ses.q[ses.i];s.a.push(+v);draw();speak(cut(cg[s.g].tell[s.a.length-1][1][+v]).no)},tellx:()=>{hush();ses.q[ses.i].a=[];draw()},sayall:()=>speakAll(told().map((k,i)=>cut(cg[ses.c].tell[i][1][k]).no)),
 bank:()=>{ses.q[ses.i].h=1;draw()},fcheck:()=>{const s=ses.q[ses.i],low=x=>String(x||'').toLowerCase().replace(/[\s.,!]+/g,'');s.ok=wants(s).map((a,i)=>a.some(x=>flat(low(x))===flat(low(s.v[i]))));s.r=s.ok.every(Boolean)?'ok':'no';draw();document.querySelector('.foot .big').focus({preventScroll:true})},
-start:()=>{ses=begin();draw(1);auto()},quit:()=>{ses=null;hush();draw(1)},
+start:()=>{ses=begin();draw(1);auto()},topic:v=>{S.goal=v;save();ses=begin(v);draw(1);auto()},quit:()=>{ses=null;hush();draw(1)},
 next:()=>{const s=ses.q[ses.i];if(player)player.onended=null;if(s.k==='talk'){S.talk[D[s.d].g]=(S.talk[D[s.d].g]||0)+1}ses.i++;if(ses.i>=ses.q.length){if(ses.c){const [n,st]=cst(ses.c);S.c[ses.c]=[n+1,st||1,day()]}if(!S.days.includes(day()))S.days.push(day())}save();draw(1);auto()},
 known:()=>{const id=ses.q[ses.i].id;mark(id,4);ses.kn.push(id);ses.q=ses.q.filter((s,i)=>i<=ses.i||s.id!==id);A.next()},
 pick:v=>{const s=ses.q[ses.i];if(s.r)return;s.c=v;finish(s,v===s.id?'ok':'no')},
