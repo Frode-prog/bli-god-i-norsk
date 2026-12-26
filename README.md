@@ -1,6 +1,6 @@
 # Bli god i norsk
 
-A Norwegian (Bokmål) trainer for people who speak Russian or Ukrainian. All explanations are in Russian or Ukrainian.
+A Norwegian (Bokmål) trainer for people who speak Russian or Ukrainian. All explanations are in Russian or Ukrainian. Besides words, phrases and can-do goals, it has short topics about life in Norway: how things are usually done, and what to say.
 
 **Open the app:** https://frode-prog.github.io/bli-god-i-norsk/
 
