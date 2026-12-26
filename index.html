@@ -7866,6 +7866,22 @@ const fit=(x,ph)=>{const a=Math.max(0,x.s.a-4),n=x.s.b-a+1,m=ph.length,S=2*m+1,E
  const D=new Float32Array(n*S).fill(1e9),B=new Uint8Array(n*S);D[0]=E[0];D[1]=E[1];for(let t=1;t<n;t++)for(let j=0;j<S;j++){let v=D[(t-1)*S+j],b=0;if(j&&D[(t-1)*S+j-1]<v){v=D[(t-1)*S+j-1];b=1}if(j>1&&j%2&&D[(t-1)*S+j-2]<v){v=D[(t-1)*S+j-2];b=2}D[t*S+j]=v+E[t*S+j];B[t*S+j]=b}
  let j=D[n*S-1]<D[n*S-2]?S-1:S-2;const c=new Float32Array(m),k=new Float32Array(m);for(let t=n-1;t>=0;t--){if(j%2){const h=(j-1)/2;c[h]+=E[t*S+j];k[h]++}j-=B[t*S+j]}
  return{c:c.map((v,i)=>k[i]?v/k[i]:4),k}};
+/* ---------- the learner's voice in a noisy room ---------- */
+// one stretch of sound (r samples a second, about 8000): how strong is it between 100 and 1000 Hz (l, dB), and does it have the regular beat of a voice (v, 0-1)? Clicks, hiss and fans have no such beat
+const beat=(x,r)=>{const n=x.length,y=new Float32Array(n),k=1-Math.exp(-6.2832*900/r),h=Math.exp(-6.2832*90/r);let a=0,b=0,c=0,d=0,e=0;for(let i=0;i<n;i++){a+=k*(x[i]-a);b+=k*(a-b);d=h*(d+b-c);c=b;y[i]=d;e+=d*d}
+ const lo=Math.floor(r/400),hi=Math.min(n>>1,Math.ceil(r/75));let v=0,was=1,up=false;for(let l=lo>>1;l<=hi;l++){let s=0,p=1e-12,q=1e-12;for(let i=l;i<n;i++){s+=y[i]*y[i-l];p+=y[i]*y[i];q+=y[i-l]*y[i-l]}s/=Math.sqrt(p*q);if(s>was)up=true;if(up&&l>=lo&&s>v)v=s;was=s}return{l:10*Math.log10(e/n+1e-10),v}};
+const thin=(x,k)=>Float32Array.from({length:Math.floor(x.length/k)},(_,i)=>{let s=0;for(let j=0;j<k;j++)s+=x[i*k+j];return s/k});
+// how loud this learner usually is; what is much weaker than that comes from somebody else
+let own=-200;const FAINT=16;
+// where in the recording is the learner? The strongest voice counts, not weaker voices, clicks, hum or hiss. P: spectra, x: 16 kHz. returns the first and last frame and the loudness, or null when nobody speaks close by
+const near=(P,x)=>{const n=P.length,y=thin(x,2),T=[],E=[];for(let t=0;t<n;t++){const o=Math.max(0,t*80-140);T.push(beat(y.subarray(o,o+480),8000));let s=0;for(let k=4;k<224;k++)s+=P[t][k];E.push(10*Math.log10(s+1e-9))}
+ const top=T.filter(q=>q.v>.6).map(q=>q.l).sort((a,b)=>b-a)[4];if(top===undefined||top<own-FAINT)return null;
+ // vowels first: stretches of strong voice, put together over the pause between two sentences
+ const runs=[];T.forEach((q,t)=>{if(q.v>.6&&q.l>top-13){const r=runs[runs.length-1];if(r&&t-r.b<8){r.b=t;r.n++}else runs.push({a:t,b:t,n:1})}});
+ const parts=[];for(const r of runs)if(r.n>4){const l=parts[parts.length-1];if(l&&r.a-l.b<150){l.b=r.b;l.n+=r.n}else parts.push(r)}if(!parts.length)return null;let{a,b}=parts.reduce((x,y)=>y.n>x.n?y:x);
+ // then the consonants before and after, as long as the sound stays above the room. A last t may come after a short hold, if it is clear
+ const S=[...E].sort((x,y)=>x-y),fl=S[Math.floor(n*.1)],hi=S[Math.floor(n*.97)],th=Math.max(fl+.3*(hi-fl),hi-25),grow=(f,d)=>{let q=f;for(let t=f+d,m=0;t>=0&&t<n&&m<(d>0?17:9)&&Math.abs(t-f)<=45;t+=d)if(E[t]>(m<9?th:Math.max(th,hi-16))){q=t;m=0}else m++;return q};a=grow(a,-1);b=grow(b,1);
+ return{a:Math.max(0,a-6),b:Math.min(n-1,b+8),top}};
 /* ---------- microphone: records one phrase, stops by itself after a short silence ---------- */
 let ac=null;const ctx=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();return ac};
 // any rate -> 16 kHz, with a windowed-sinc low-pass
@@ -7873,23 +7889,26 @@ const to16=(x,sr)=>{const r=sr/16000,n=Math.floor(x.length/r),o=new Float32Array
  for(let p=0;p<=T;p++){const w=new Float32Array(2*H);let s=0;for(let k=0;k<2*H;k++){const d=k-H+1-p/T,z=Math.PI*d*c;w[k]=(z?Math.sin(z)/z:1)*(Math.abs(d)<H?.5+.5*Math.cos(Math.PI*d/H):0);s+=w[k]}for(let k=0;k<2*H;k++)w[k]/=s;tab.push(w)}
  for(let i=0;i<n;i++){const t=i*r,b=Math.floor(t),w=tab[Math.round((t-b)*T)];let s=0;for(let k=0;k<2*H;k++){const j=b+k-H+1;if(j>=0&&j<x.length)s+=x[j]*w[k]}o[i]=s}return o};
 let live=null;
-// has the phrase ended? L: loudness of every block so far (dB), dt: seconds per block. Quiet is judged against this very recording, so room noise doesn't keep it running
-const ended=(L,dt)=>{const S=[];for(let i=2;i<L.length;i++)if(L[i-2]>-95)S.push((L[i]+L[i-1]+L[i-2])/3);if(S.length*dt<.5)return false;const F=[...S].sort((a,b)=>a-b)[Math.floor(S.length*.15)],P=Math.max(...S);if(P-F<7)return false;
- const th=F+Math.max(3.5,.42*(P-F));let on=0,last=0;S.forEach((v,i)=>{if(v>th){on++;last=i}});return on*dt>.16&&(S.length-1-last)*dt>.95};
-async function record(onLevel,max){const c=ctx(),st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,autoGainControl:false,noiseSuppression:false,channelCount:1}});
- return new Promise(done=>{const src=c.createMediaStreamSource(st),sp=c.createScriptProcessor(2048,1,1),B=[],L=[];let n=0,z=0,over=false;
+// has the phrase ended? T: beat of every block so far, dt: seconds per block, rest: seconds of silence that end it. Only the learner's voice counts, so the sounds of the room neither keep it running nor stop it
+const ended=(T,dt,rest)=>{const top=T.filter(q=>q.v>.55).map(q=>q.l).sort((a,b)=>b-a)[1];if(top===undefined||top<own-FAINT)return false;let on=0,last=0;T.forEach((q,i)=>{if(q.v>.55&&q.l>Math.max(top-12,own-FAINT)){on++;last=i}});return on*dt>.12&&(T.length-1-last)*dt>rest};
+// height of the bar, 0-1: how far a voice rises above the room. Other sounds leave it still
+const bar=(T,was)=>{const q=T[T.length-1],F=T.map(z=>z.l).sort((a,b)=>a-b)[Math.floor(T.length*.2)];return Math.max(q.v>.55?Math.min(1,Math.max(0,(q.l-Math.max(-65,Math.min(-45,F))-6)/26)):0,was*.7)};
+async function record(onLevel,max,rest){const c=ctx(),st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,autoGainControl:false,noiseSuppression:false,channelCount:1}});
+ return new Promise(done=>{const src=c.createMediaStreamSource(st),sp=c.createScriptProcessor(2048,1,1),B=[],T=[],k=Math.max(1,Math.round(c.sampleRate/8000));let n=0,h=0,past=new Float32Array(0),over=false;
   const stop=()=>{if(over)return;over=true;live=null;sp.onaudioprocess=null;src.disconnect();sp.disconnect();st.getTracks().forEach(t=>t.stop());const x=new Float32Array(n);let o=0;for(const b of B){x.set(b,o);o+=b.length}done({x,sr:c.sampleRate})};
-  sp.onaudioprocess=e=>{const d=new Float32Array(e.inputBuffer.getChannelData(0));B.push(d);n+=d.length;let q=0,r=0;for(const v of d){q+=(v-.95*z)**2;r+=v*v;z=v}L.push(10*Math.log10(q/d.length+1e-10));
-   onLevel(Math.max(0,Math.min(1,(10*Math.log10(r/d.length+1e-10)+60)/45)));if(n/c.sampleRate>max||ended(L,d.length/c.sampleRate))stop()};
+  sp.onaudioprocess=e=>{const d=new Float32Array(e.inputBuffer.getChannelData(0));B.push(d);n+=d.length;const y=thin(d,k),w=new Float32Array(past.length+y.length);w.set(past);w.set(y,past.length);past=y;T.push(beat(w,c.sampleRate/k));
+   onLevel(h=bar(T,h));if(n/c.sampleRate>max||ended(T,d.length/c.sampleRate,rest))stop()};
   src.connect(sp);sp.connect(c.destination);live=stop})}
 const CURVE=[[0,100],[0.15,100],[0.3,88],[0.47,70],[0.56,50],[0.8,12],[1.1,0]],META={"C":160,"nf":3258};let NET=null,CODES=null;const REF={};
 const txt=i=>document.getElementById(i).textContent.trim(),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const hearIt=x=>{NET=NET||unpack(b64(txt('ear')),META);const F=feats(spectra(x)),p=hear(NET,F),s=span(F.e);return{...roots(p,s),p,s,snr:s.snr}};
+const net=()=>NET=NET||unpack(b64(txt('ear')),META),hearIt=x=>{const F=feats(spectra(x)),p=hear(net(),F),s=span(F.e);return{...roots(p,s),p,s}};
+// the same for the learner, but only the part where the learner speaks; null when there is no voice in it. NOVOICE: fewer vowel frames than this are noise
+const NOVOICE=4,hearMe=x=>{const P=spectra(x),g=near(P,x);if(!g)return null;const o=Math.max(0,g.a-20),s={a:g.a-o,b:g.b-o},p=hear(net(),feats(P.slice(o,g.b+21))),q={...roots(p,s),p,s,top:g.top};let n=0;for(let t=s.a;t<=s.b;t++){let v=0;for(let c=CL.indexOf('N')+1;c<K;c++)v+=p[t*K+c];n+=v>.5}return q.n<18||n<NOVOICE?null:q};
 const score=d=>{for(let k=1;k<CURVE.length;k++){const[a,p]=CURVE[k-1],[b,q]=CURVE[k];if(d<=b)return Math.round(p+(q-p)*Math.max(0,d-a)/(b-a))}return 0};
-// n: number of the recording, mp3: its bytes, x: what the learner said (samples, rate). returns 0-100, or -1 when nothing was heard
+// n: number of the recording, mp3: its bytes, x: what the learner said (samples, rate). returns 0-100, -1 when nobody was heard, or -2 when it wasn't this phrase or can't be made out
 const judge=async(n,mp3,x,sr)=>{CODES=CODES||txt('codes').split('\n');let r=REF[n];if(!r){const b=await new Promise((y,z)=>ctx().decodeAudioData(mp3.slice().buffer,y,z)),c=CODES[n].split('|');r=hearIt(to16(b.getChannelData(0),b.sampleRate));r.off=c[0]/100;r.ph=parse(c[1]);r.f=fit(r,r.ph).c;REF[n]=r}
- x=to16(x,sr);let z=0;while(z<x.length&&Math.abs(x[z])<1e-4)z++;x=x.subarray(z);if(x.length<8000)return -1;const q=hearIt(x);if(q.snr<2||q.n<18)return -1;
- const f=fit(q,r.ph).c;let g=0,w=0;r.ph.forEach((p,k)=>{g+=p.w*Math.min(3,Math.max(0,f[k]-.5*r.f[k]));w+=p.w});return score(compare(q,r).d+.2*g/w-r.off)};
+ x=to16(x,sr);let z=0;while(z<x.length&&Math.abs(x[z])<1e-4)z++;x=x.subarray(z);if(x.length<8000)return -1;const q=hearMe(x);if(!q){own-=8;return -1}
+ const f=fit(q,r.ph).c;let g=0,w=0;r.ph.forEach((p,k)=>{g+=p.w*Math.min(3,Math.max(0,f[k]-.5*r.f[k]));w+=p.w});const v=score(compare(q,r).d+.2*g/w-r.off);if(v>=50)own=own<-150?q.top:.7*own+.3*q.top;return v<25?-2:v};
 // what the learner said, as a sound file for "hear yourself"
 const wav=(x,sr)=>{const n=x.length,v=new DataView(new ArrayBuffer(44+2*n)),s=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));let top=.02;for(const a of x)top=Math.max(top,Math.abs(a));s(0,'RIFF');v.setUint32(4,36+2*n,true);s(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,2*sr,true);v.setUint16(32,2,true);v.setUint16(34,16,true);s(36,'data');v.setUint32(40,2*n,true);for(let i=0;i<n;i++)v.setInt16(44+2*i,x[i]/top*29000,true);return URL.createObjectURL(new Blob([v],{type:'audio/wav'}))};
 return{record,judge,wav,stop:()=>live&&live()}})();
