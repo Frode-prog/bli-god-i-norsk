@@ -29,7 +29,7 @@ h2{font-size:21px;line-height:1.2;font-weight:800}
 .wrap{max-width:1080px;margin:0 auto;padding:0 max(16px,4vw)}
 .small{font-size:14px;color:var(--soft)}
 .big{display:block;width:100%;min-height:54px;padding:12px 20px;border-radius:14px;background:var(--btn);color:var(--btnink);font-weight:800;font-size:18px;text-align:center}
-.big.sun{background:var(--sun);color:var(--sunink)}
+.big.sun{background:var(--sun);color:var(--sunink)}.big .un{display:block;font-size:14px;font-weight:400;text-wrap:balance}
 .big:disabled{opacity:.45;cursor:default}
 .ghost{min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);font-weight:600}
 .link{min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
@@ -115,6 +115,8 @@ main{flex:1;padding-bottom:28px}
 .sound{display:flex;flex-wrap:wrap;gap:10px}
 .sound button{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:8px 16px;border-radius:12px;background:var(--tint);font-weight:600}
 .sound svg{width:20px;height:20px}
+/* on phones the three buttons share the line; the paddings are small so that the Russian and Ukrainian words fit too */
+@media(max-width:480px){.sound{gap:7px}.sound button{flex:1 1 auto;justify-content:center;gap:6px;padding:8px}.sound svg{width:18px;height:18px}}#mic .sound button{flex:1 1 auto;justify-content:center}
 .sent{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:4px}
 .sent b{font-size:20px;line-height:1.3;font-weight:600}
 .note{background:var(--tint);border-radius:14px;padding:14px 16px;font-size:15.5px}
@@ -151,11 +153,13 @@ main{flex:1;padding-bottom:28px}
 .mem details{border:1.5px solid var(--line);border-radius:14px;padding:4px 16px}
 .mem summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-size:18px;font-weight:600}
 .mem details b{font-weight:600;font-size:18px;margin-right:8px}
-.foot{position:sticky;bottom:0;background:var(--bg);padding:12px 0 16px;display:grid;gap:8px}
+.foot{position:sticky;bottom:0;background:var(--bg);margin:0 -2px;padding:12px 2px 16px;display:grid;gap:8px}
 .foot.good,.foot.bad{margin:0 calc(-1*max(16px,3vw));padding-inline:max(16px,3vw);border-radius:18px 18px 0 0}
 .foot.good{background:var(--okbg)}.foot.bad{background:var(--nobg)}
 .foot h3{font-size:19px;color:var(--ok)}.foot.bad h3{color:var(--no)}
 .foot .link{justify-self:center}
+/* a phone on its side: the two buttons share a line, so that they don't cover the word */
+@media(max-height:480px) and (min-width:560px){.foot:not(.good):not(.bad){display:flex;align-items:center;gap:22px;padding-block:8px}.foot:not(.good):not(.bad) .big{flex:1}}
 .chat{display:grid;gap:12px}
 .say{max-width:86%;padding:12px 15px;border-radius:16px 16px 16px 4px;background:var(--tint);justify-self:start}
 .say.me{justify-self:end;background:var(--field);color:#fff;border-radius:16px 16px 4px 16px}
@@ -206,13 +210,13 @@ ol.how{margin:6px 0 0;padding-left:22px}
 /* life in Norway */
 .lh{font-size:clamp(25px,7vw,34px);line-height:1.15}.ask+.lh{margin-top:5px}.lead{display:grid;gap:11px;font-size:17px}.lead [lang=nb],.re [lang=nb]{font-weight:600}.can .tag+h3{margin-top:-3px}
 .opts button[aria-pressed=true]{border-color:var(--btn);background:var(--tint);box-shadow:inset 0 0 0 1px var(--btn)}
-.re{border-left:5px solid var(--sun);padding:2px 0 2px 15px;display:grid;gap:2px;scroll-margin-bottom:170px}.re b{font-size:18px;line-height:1.3}.re .link{justify-self:start}
+.re{border-left:5px solid var(--sun);padding:2px 0 2px 15px;display:grid;gap:2px}.re b{font-size:18px;line-height:1.3}.re .link{justify-self:start}
 /* microphone */
 .sound .mic{background:var(--sun);color:var(--sunink)}.two{display:flex;gap:22px}
 .mb{position:relative;color:var(--sunink)}.w .mb,.lines .mb,.card .eg .mb{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--sun);border:0}.card .eg .mb{margin-left:auto}
 .mb.ok::after{content:"✓";position:absolute;right:-5px;top:-5px;width:19px;height:19px;border-radius:50%;background:#1f8a5b;color:#fff;font:800 12px/19px system-ui,sans-serif;text-align:center}
 .end{display:grid;justify-items:center;gap:0}.end svg{width:20px;height:20px}
-.voice{background:var(--field);color:#fff;border-radius:20px;padding:20px;display:grid;gap:20px}.vtop{display:grid;gap:8px;align-content:start}.vtop .big,#mic .big{display:flex;align-items:center;justify-content:center;gap:10px}.vtop svg,#mic .big svg{width:22px;height:22px;flex:none}.vtop .big{margin-top:6px}
+.voice{background:var(--field);color:#fff;border-radius:20px;padding:20px;display:grid;gap:20px}.vtop{display:grid;gap:8px;align-content:start}.vtop .big,#mic .big{display:flex;align-items:center;justify-content:center;gap:10px}#mic .big{max-width:none}.vtop svg,#mic .big svg{width:22px;height:22px;flex:none}.vtop .big{margin-top:6px}
 .bds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;font-size:13px;line-height:1.25;color:#c5dcd9}.bds li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:0 9px;align-content:center}.bds svg{display:block;width:42px;height:42px;grid-row:span 2}.bds b{font-weight:600;align-self:end}.bds .on b{color:#fff}
 @media(min-width:560px){.bds{grid-template-columns:repeat(4,minmax(0,1fr));text-align:center}.bds li{display:block}.bds svg{width:64px;height:64px;margin:0 auto 6px}.bds b{display:block}}
 #mic{border:0;padding:16px 20px calc(20px + env(safe-area-inset-bottom,0px));width:min(460px,100%);max-width:100%;margin:auto auto 0;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -8px 40px #0006}
@@ -7894,11 +7898,18 @@ let live=null;
 const ended=(T,dt,rest)=>{const top=T.filter(q=>q.v>.55).map(q=>q.l).sort((a,b)=>b-a)[1];if(top===undefined||top<own-FAINT)return false;let on=0,last=0;T.forEach((q,i)=>{if(q.v>.55&&q.l>Math.max(top-12,own-FAINT)){on++;last=i}});return on*dt>.12&&(T.length-1-last)*dt>rest};
 // height of the bar, 0-1: how far a voice rises above the room. Other sounds leave it still
 const bar=(T,was)=>{const q=T[T.length-1],F=T.map(z=>z.l).sort((a,b)=>a-b)[Math.floor(T.length*.2)];return Math.max(q.v>.55?Math.min(1,Math.max(0,(q.l-Math.max(-65,Math.min(-45,F))-6)/26)):0,was*.7)};
-async function record(onLevel,max,rest){const c=ctx(),st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,autoGainControl:false,noiseSuppression:false,channelCount:1}});
- return new Promise(done=>{const src=c.createMediaStreamSource(st),sp=c.createScriptProcessor(2048,1,1),B=[],T=[],k=Math.max(1,Math.round(c.sampleRate/8000));let n=0,h=0,past=new Float32Array(0),over=false;
-  const stop=()=>{if(over)return;over=true;live=null;sp.onaudioprocess=null;src.disconnect();sp.disconnect();st.getTracks().forEach(t=>t.stop());const x=new Float32Array(n);let o=0;for(const b of B){x.set(b,o);o+=b.length}done({x,sr:c.sampleRate})};
-  sp.onaudioprocess=e=>{const d=new Float32Array(e.inputBuffer.getChannelData(0));B.push(d);n+=d.length;const y=thin(d,k),w=new Float32Array(past.length+y.length);w.set(past);w.set(y,past.length);past=y;T.push(beat(w,c.sampleRate/k));
+// Android's sound engine works in bursts, and a script processor has only two buffers: it lost every other piece there, and people's scores with it (own recordings got 51 to 90 points instead of
+// 89 to 100, simulated phone, 2026-12-28). A worklet sits inside the sound engine and loses nothing. Everywhere else, and if the worklet can't start, it is the script processor as before
+const TAP=`registerProcessor('tap',class extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(2048);this.n=0;this.port.onmessage=()=>this.off=true}
+process(i){if(this.off)return false;const x=i[0][0];if(x)for(const v of x){this.b[this.n++]=v;if(this.n===2048){this.port.postMessage(this.b,[this.b.buffer]);this.b=new Float32Array(2048);this.n=0}}return true}})`;
+let tap=null;const worklet=c=>{if(!/Android/.test(navigator.userAgent)||!c.audioWorklet)return false;
+ tap=tap||c.audioWorklet.addModule(URL.createObjectURL(new Blob([TAP],{type:'text/javascript'}))).then(()=>true,()=>false);return Promise.race([tap,new Promise(y=>setTimeout(y,2000,false))])};
+async function record(onLevel,max,rest){const c=ctx(),[st,ok]=await Promise.all([navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,autoGainControl:false,noiseSuppression:false,channelCount:1}}),worklet(c)]);
+ return new Promise(done=>{const src=c.createMediaStreamSource(st),sp=ok?new AudioWorkletNode(c,'tap',{channelCount:1,channelCountMode:'explicit'}):c.createScriptProcessor(2048,1,1),B=[],T=[],k=Math.max(1,Math.round(c.sampleRate/8000));let n=0,h=0,past=new Float32Array(0),over=false;
+  const stop=()=>{if(over)return;over=true;live=null;if(ok){sp.port.onmessage=null;sp.port.postMessage(0)}else sp.onaudioprocess=null;src.disconnect();sp.disconnect();st.getTracks().forEach(t=>t.stop());const x=new Float32Array(n);let o=0;for(const b of B){x.set(b,o);o+=b.length}done({x,sr:c.sampleRate})};
+  const next=d=>{B.push(d);n+=d.length;const y=thin(d,k),w=new Float32Array(past.length+y.length);w.set(past);w.set(y,past.length);past=y;T.push(beat(w,c.sampleRate/k));
    onLevel(h=bar(T,h));if(n/c.sampleRate>max||ended(T,d.length/c.sampleRate,rest))stop()};
+  if(ok)sp.port.onmessage=e=>next(e.data);else sp.onaudioprocess=e=>next(new Float32Array(e.inputBuffer.getChannelData(0)));
   src.connect(sp);sp.connect(c.destination);live=stop})}
 const CURVE=[[0,100],[0.15,100],[0.3,88],[0.47,70],[0.56,50],[0.8,12],[1.1,0]],META={"C":160,"nf":3258};let NET=null,CODES=null;const REF={};
 const txt=i=>document.getElementById(i).textContent.trim(),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -8355,7 +8366,7 @@ let view='home',ses=null,chk=null,filt='all',flv=0,lim=60,find='',msg='',ask=fal
 const t=()=>T[S.lang],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const two=x=>x.split('|')[S.lang==='ru'?0:1];
 const nb=(s,tag='span',c='')=>`<${tag} lang="nb"${c?` class="${c}"`:''}>${esc(s)}</${tag}>`;
-const rich=s=>esc(s).replace(/\*([^*]+)\*/g,'<span lang="nb">$1</span>');
+const rich=s=>esc(s).replace(/\*([^*]+)\*/g,(m,x)=>`<span lang="nb">${x.replace(/(^|\s)-(?=[a-zæøå])/g,'$1\u2011')}</span>`); // an ending like -ig never breaks after its hyphen
 const L=(w,k='')=>w[k+S.lang];
 const art=w=>w.pos==='ei'?'ei/en ':/^(en|et)$/.test(w.pos)?w.pos+' ':w.pos==='v'?'å ':'';
 const plain=w=>w.no.replace(' …','').replace(/\?$/,'');
@@ -8474,7 +8485,7 @@ home:()=>{const E=ofL('e',S.lvl),n=E.filter(w=>box(w)>0).length,B=ofL('b',S.lvl)
 return`<div class="field"><div class="wrap brand"><b lang="nb">Bli god i norsk</b><div class="seg" role="group" aria-label="${t().lang}">${[['uk','Українська'],['ru','Русский']].map(([k,n])=>`<button data-a="lang" data-v="${k}" lang="${k}" aria-pressed="${S.lang===k}">${n}</button>`).join('')}</div></div><div class="wrap hero"><div class="pic">${rose()}</div><div style="display:grid;gap:14px"><div><p class="lv"><b>${t().lvl} ${S.lvl}</b> <button class="link" data-a="nav" data-v="settings">${t().change}</button></p><p class="count">${n} <span>${t().of} ${E.length} ${S.lvl>1?t().newW:t().wordsN}</span></p>${S.bible?`<p style="margin-top:6px"><b>${bn}</b> ${t().of} ${B.length} · ${t().bible}</p>`:''}<p class="small" style="margin-top:6px">${t().stitch}</p></div>
 <div class="facts"><span>${t().due}: <b>${d}</b></span><span>${t().solid}: <b>${pool().filter(w=>box(w)>=3).length}</b></span><span>${t().days}: <b>${S.days.length}</b></span></div>
 ${up?`<div><p>${t().allNew}</p><button class="ghost" style="margin-top:8px;color:#fff" data-a="lvl" data-v="${S.lvl+1}">${t().goLvl} ${S.lvl+1}</button></div>`:''}
-${d||f?`<button class="big sun" data-a="start">${did&&!d?t().more:t().start}<br><span style="font-size:14px;font-weight:400">${f?t().min+' · '+t().g[S.goal]:t().minRev}</span></button>`:`<p>${t().nothing}</p>`}</div></div></div>
+${d||f?`<button class="big sun" data-a="start">${did&&!d?t().more:t().start}<span class="un">${f?t().min+' · '+t().g[S.goal]:t().minRev}</span></button>`:`<p>${t().nothing}</p>`}</div></div></div>
 <main class="wrap" style="width:100%">${!canStore?`<p class="warn" style="margin-top:18px">${t().noStore}</p>`:''}
 ${mine()}
 ${lifeHome()}
@@ -8615,11 +8626,11 @@ app.addEventListener('focusin',e=>{if(e.target.dataset.i&&ses)ses.q[ses.i].f=+e.
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='ans'){e.preventDefault();A.wcheck()}else if(e.key==='Enter'&&e.target.dataset.i){e.preventDefault();const n=document.querySelector(`[data-i="${+e.target.dataset.i+1}"]`);n?n.focus():A.fcheck()}});
 addEventListener('claude:export',e=>{if(view==='words'&&!ses)e.detail.setRows('#list',flt().map(w=>({Norsk:art(w)+w.no,[S.lang]:L(w),[t().ex]:w.ex,[t().tr]:L(w,'ex'),[t().forms]:w.forms})))});
 /* ---------- saying it aloud: microphone, points and badges ---------- */
-Object.assign(T.ru,{mSay:'Сказать',mHint:'Говори! Если запись не остановится сама, нажми «Стоп».',mStop:'Стоп',mThink:'Оцениваю…',mMe:'Услышать себя',mAgain:'Ещё раз',mDone:'Готово',mGood:'Отлично сказано!',mNear:'Почти! Послушай и попробуй ещё раз.',mOff:'Пока не совсем. Послушай и попробуй ещё раз.',mOld:'Уже засчитано.',
+Object.assign(T.ru,{mSay:'Сказать',mHint:'Говори! Если запись не остановится сама, нажми «Стоп».',mStop:'Стоп',mOpen:'Включаю микрофон…',mThink:'Оцениваю…',mMe:'Услышать себя',mAgain:'Ещё раз',mDone:'Готово',mGood:'Отлично сказано!',mNear:'Почти! Послушай и попробуй ещё раз.',mOff:'Пока не совсем. Послушай и попробуй ещё раз.',mOld:'Уже засчитано.',
 mNone:'Я тебя не слышу. Говори громче и ближе к микрофону.',mUnc:'Не похоже на эту фразу. Если вокруг шумно, держи телефон ближе и попробуй ещё раз.',mDeny:'Нет доступа к микрофону. Если ты только что дал(-а) разрешение, нажми на микрофон ещё раз. Если нет, открой приложение в Safari или Chrome и разреши микрофон.',mNo:'Микрофон не найден.',mErr:'Не удалось записать. Попробуй ещё раз.',mReady:'Послушай, нажми на микрофон и повтори. Запись остановится, когда ты замолчишь.',
 mT:'Произношение',mH:'Нажми на микрофон рядом со словом или фразой и повтори. Чем больше похоже на запись, тем больше баллов.',mPriv:'Твой голос не покидает телефон. Оценка приблизительная.',mDrill:'Потренировать 10 фраз',mPts:['балл','балла','баллов'],mOk:'Засчитано слов и фраз',mNew:'Новый значок!',mTo:'до значка',mSum:'Засчитано',mNext:'Дальше',mAll:'Все значки',
 mB:[['Чёткий голос','5 слов или фраз'],['Смелый голос','25 слов или фраз'],['Целыми фразами','10 длинных фраз'],['Точно в цель','10 раз по 85 и больше'],['Неделя разговоров','7 дней с микрофоном'],['Сто!','100 слов или фраз'],['Уверенный голос','300 слов или фраз'],['Почти как норвежцы','700 слов или фраз']]});
-Object.assign(T.uk,{mSay:'Сказати',mHint:'Говори! Якщо запис не зупиниться сам, натисни «Стоп».',mStop:'Стоп',mThink:'Оцінюю…',mMe:'Почути себе',mAgain:'Ще раз',mDone:'Готово',mGood:'Чудово сказано!',mNear:'Майже! Послухай і спробуй ще раз.',mOff:'Поки не зовсім. Послухай і спробуй ще раз.',mOld:'Уже зараховано.',
+Object.assign(T.uk,{mSay:'Сказати',mHint:'Говори! Якщо запис не зупиниться сам, натисни «Стоп».',mStop:'Стоп',mOpen:'Вмикаю мікрофон…',mThink:'Оцінюю…',mMe:'Почути себе',mAgain:'Ще раз',mDone:'Готово',mGood:'Чудово сказано!',mNear:'Майже! Послухай і спробуй ще раз.',mOff:'Поки не зовсім. Послухай і спробуй ще раз.',mOld:'Уже зараховано.',
 mNone:'Я тебе не чую. Говори голосніше й ближче до мікрофона.',mUnc:'Не схоже на цю фразу. Якщо навколо шумно, тримай телефон ближче й спробуй ще раз.',mDeny:'Немає доступу до мікрофона. Якщо ти щойно дав(-ла) дозвіл, натисни на мікрофон ще раз. Якщо ні, відкрий застосунок у Safari або Chrome і дозволь мікрофон.',mNo:'Мікрофон не знайдено.',mErr:'Не вдалося записати. Спробуй ще раз.',mReady:'Послухай, натисни на мікрофон і повтори. Запис зупиниться, коли ти замовкнеш.',
 mT:'Вимова',mH:'Натисни на мікрофон біля слова чи фрази й повтори. Що більше схоже на запис, то більше балів.',mPriv:'Твій голос не залишає телефон. Оцінка приблизна.',mDrill:'Потренувати 10 фраз',mPts:['бал','бали','балів'],mOk:'Зараховано слів і фраз',mNew:'Новий значок!',mTo:'до значка',mSum:'Зараховано',mNext:'Далі',mAll:'Усі значки',
 mB:[['Чіткий голос','5 слів або фраз'],['Сміливий голос','25 слів або фраз'],['Цілими фразами','10 довгих фраз'],['Точно в ціль','10 разів по 85 і більше'],['Тиждень розмов','7 днів із мікрофоном'],['Сто!','100 слів або фраз'],['Впевнений голос','300 слів або фраз'],['Майже як норвежці','700 слів або фраз']]});
@@ -8641,19 +8652,20 @@ function mdraw(){if(!M)return;const f=M.s,x=M.r,rec=M.st==='rec',q=M.q;let h=`<d
  if(M.st==='sum')h+=`<div class="mbig"><p class="count">${M.ok} ${t().of} ${q.length}</p><p>${t().mSum}</p><p class="count">${tally().p} <span>${pl(tally().p,t().mPts)}</span></p></div><button class="big sun" data-a="mx">${t().mDone}</button>`;
  else{h+=`<div><p class="word long" lang="nb">${esc(f)}</p><p class="mean">${meaning(f)}</p></div><div class="mst" role="status">`;
   if(M.won>=0)h+=`<div class="mwon">${motif(M.won,1)}<p>${t().mNew}</p><h2>${t().mB[M.won][0]}</h2><p class="small">${t().mB[M.won][1]}</p></div>`;
-  if(rec)h+=`<p><b>${t().mHint}</b></p>`;else if(M.st==='think')h+=`<p>${t().mThink}</p>`;else if(M.e)h+=`<p class="mr none">${t()[M.e]}</p>`;
+  if(rec)h+=M.on?`<p><b>${t().mHint}</b></p>`:`<p>${t().mOpen}</p>`;else if(M.st==='think')h+=`<p>${t().mThink}</p>`;else if(M.e)h+=`<p class="mr none">${t()[M.e]}</p>`;
   else if(x)h+=`<div class="mr ${x.v>=PASSED?'good':x.v>=CLOSE?'near':'off'}"><b>${x.v}</b><strong>${t()[x.v>=PASSED?'mGood':x.v>=CLOSE?'mNear':'mOff']}</strong><span>${[x.p?`+${x.p} ${pl(x.p,t().mPts)}`:x.v>=PASSED?t().mOld:'',M.won>=0?'':nextB()].filter(Boolean).join(' · ')}</span></div>`;else h+=`<p>${t().mReady}</p>`;
   const wait=rec||M.st==='think',good=x&&x.v>=PASSED&&!M.e;
-  h+=`</div>${rec?`<button class="big live" data-a="mstop"><i id="mlev"></i><span>${t().mStop}</span></button>`:`<div class="sound"><button data-a="say" data-s="${esc(f)}" ${wait?'disabled':''}>${I.play}${t().listen}</button>${M.me?`<button data-a="mme" ${wait?'disabled':''}>${I.me}${t().mMe}</button>`:''}${good?`<button data-a="mic" data-s="${esc(f)}">${I.mic}${t().mAgain}</button>`:''}</div>${good?`<button class="big" data-a="${q?'mnext':'mx'}">${q?t().mNext:t().mDone}</button>`:`<button class="big sun" data-a="mic" data-s="${esc(f)}" ${wait?'disabled':''}>${I.mic}${x||M.e?t().mAgain:t().mSay}</button>${q&&(x||M.e)?`<button class="link" data-a="mnext">${t().mNext}</button>`:''}`}`}`}
+  h+=`</div>${rec?`<button class="big ${M.on?'live':'sun'}" data-a="mstop" ${M.on?'':'disabled'}><i id="mlev"></i><span>${t().mStop}</span></button>`:`<div class="sound"><button data-a="say" data-s="${esc(f)}" ${wait?'disabled':''}>${I.play}${t().listen}</button>${M.me?`<button data-a="mme" ${wait?'disabled':''}>${I.me}${t().mMe}</button>`:''}${good?`<button data-a="mic" data-s="${esc(f)}">${I.mic}${t().mAgain}</button>`:''}</div>${good?`<button class="big" data-a="${q?'mnext':'mx'}">${q?t().mNext:t().mDone}</button>`:`<button class="big sun" data-a="mic" data-s="${esc(f)}" ${wait?'disabled':''}>${I.mic}${x||M.e?t().mAgain:t().mSay}</button>${q&&(x||M.e)?`<button class="link" data-a="mnext">${t().mNext}</button>`:''}`}`}`}
  dlg.innerHTML=h}
 const mp3=async s=>{const c=clips()[s];if(!BYTES[c[0]]){if(document.readyState==='loading')await new Promise(y=>document.addEventListener('DOMContentLoaded',y,{once:true}));loadB(c[0])}return[Object.keys(clips()).indexOf(s),BYTES[c[0]].subarray(c[1],c[1]+c[2])]};
 const mopen=()=>{if(!dlg.open)dlg.showModal()};
-async function listen(s){hush();const m=M=M&&M.s===s?{...M,r:null,e:'',won:-1}:{s,won:-1};m.st='rec';mdraw();mopen();let x;
- try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw{name:'NotAllowedError'};x=await EAR.record(v=>{if(M!==m)return EAR.stop();const e=document.getElementById('mlev');if(e)e.style.width=v*100+'%'},Math.min(12,3+s.length*.16),/[.!?] /.test(s)?1.5:.95)}catch(e){if(M!==m)return;m.st='';m.e=/NotFound/.test(e.name)?'mNo':/NotAllowed|Security/.test(e.name)?'mDeny':'mErr';return mdraw()}
+async function listen(s){hush();const m=M=M&&M.s===s?{...M,r:null,e:'',won:-1}:{s,won:-1};m.st='rec';m.on=0;mdraw();mopen();let x; // on: the first sound has come in, so it really records
+ try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw{name:'NotAllowedError'};x=await EAR.record(v=>{if(M!==m)return EAR.stop();if(!m.on){m.on=1;mdraw()}const e=document.getElementById('mlev');if(e)e.style.width=v*100+'%'},Math.min(12,3+s.length*.16),/[.!?] /.test(s)?1.5:.95)}catch(e){if(M!==m)return;m.st='';m.e=/NotFound/.test(e.name)?'mNo':/NotAllowed|Security/.test(e.name)?'mDeny':'mErr';return mdraw()}
  if(M!==m)return;m.st='think';mdraw();await new Promise(y=>setTimeout(y,40));
  try{const v=await EAR.judge(...await mp3(s),x.x,x.sr);if(m.me)URL.revokeObjectURL(m.me);m.me=EAR.wav(x.x,x.sr);if(v<0)m.e=v<-1?'mUnc':'mNone';else{const was=won(),old=S.m[s]||0;m.r={v,p:Math.max(0,ptsOf(v)-ptsOf(old))};if(v>=CLOSE&&v>old)S.m[s]=v;if(v>=CLOSE&&!S.md.includes(day()))S.md.push(day());save();m.won=won().findIndex((b,i)=>b&&!was[i]);if(v>=PASSED){if(m.q&&!m.did){m.did=1;m.ok++}document.querySelectorAll('.mb').forEach(b=>b.dataset.s===s&&b.classList.add('ok'))}}}catch(e){console.error(e);m.e='mErr'}
  if(M===m){m.st='';mdraw()}else if(M&&M.s!==s)return}
-dlg.addEventListener('close',()=>{hush();const m=M;M=null;EAR.stop();if(m&&m.me)URL.revokeObjectURL(m.me);if(view==='home'&&!ses&&!chk&&S.set)draw()});
+dlg.addEventListener('close',()=>{if(dlg.open)return; // this comes a moment later, and by then the window may be open again for another phrase
+ hush();const m=M;M=null;EAR.stop();if(m&&m.me)URL.revokeObjectURL(m.me);if(view==='home'&&!ses&&!chk&&S.set)draw()});
 dlg.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v,b);else if(e.target===dlg&&!(M&&M.st==='rec')){const r=dlg.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)dlg.close()}});
 // ten phrases: the learner's own words first, then the first words of the level
 const drillList=()=>{const f=l=>shuf(l.flatMap(w=>[spoken(w),w.ex]).filter(s=>s&&clips()[s]&&!(S.m[s]>=PASSED))),D=dict(),a=f(D.filter(w=>box(w)>0)).slice(0,10);return a.length<10?[...new Set([...a,...f(ofL('e',S.lvl).filter(w=>!box(w)).sort((a,b)=>rank(a)-rank(b)).slice(0,14))])].slice(0,10):a};
@@ -8669,7 +8681,7 @@ Object.assign(T.uk,{life:'Життя в Норвегії',lifeH:'Як тут з�
 // next: an unread topic of the learner's own level, then the easier ones, then the harder ones
 const far=c=>c.lv>S.lvl?9+c.lv:S.lvl-c.lv,nextN=()=>LN.filter(c=>!S.ln[c.id]).sort((a,b)=>far(a)-far(b))[0];
 const lifeTag=c=>`<span class="tag">${two(c.tag)} · ${t().lvl.toLowerCase()} ${c.lv}</span>`,when=d=>new Date(d+'T12:00').toLocaleDateString(S.lang==='en'?'en-GB':S.lang,{day:'numeric',month:'long',year:'numeric'});
-const lifeHome=()=>{const c=nextN(),n=LN.filter(c=>S.ln[c.id]).length;return`<section class="sec"><h2>${t().life}</h2><p class="small" style="margin:-6px 0 12px;font-size:15px">${t().lifeH}</p>${c?`<div class="cans"><article class="can on">${lifeTag(c)}<h3>${two(c.t)}</h3><button class="big sun" data-a="life" data-v="${c.id}">${t().lifeGo}<br><span style="font-size:14px;font-weight:400">${t().lifeMin}</span></button></article></div>`:`<p>${t().lifeEnd}</p>`}
+const lifeHome=()=>{const c=nextN(),n=LN.filter(c=>S.ln[c.id]).length;return`<section class="sec"><h2>${t().life}</h2><p class="small" style="margin:-6px 0 12px;font-size:15px">${t().lifeH}</p>${c?`<div class="cans"><article class="can on">${lifeTag(c)}<h3>${two(c.t)}</h3><button class="big sun" data-a="life" data-v="${c.id}">${t().lifeGo}<span class="un">${t().lifeMin}</span></button></article></div>`:`<p>${t().lifeEnd}</p>`}
 <div class="btns" style="align-items:center"><button class="ghost" data-a="nav" data-v="life">${t().lifeAll} (${LN.length})</button>${n?`<span class="small">${t().lifeOk}: <b>${n}</b></span>`:''}</div></section>`};
 R.life=()=>`<main class="wrap page" style="width:100%"><button class="link" data-a="nav" data-v="home">← ${t().back}</button><h1>${t().life}</h1><p style="max-width:620px">${t().lifeH}</p>${[...new Set(LN.map(c=>c.lv))].map(l=>`<section class="sec"><h2>${t().lvl} ${l}</h2><div class="goals">${LN.filter(c=>c.lv===l).map(c=>`<button class="goal go" data-a="life" data-v="${c.id}"><b>${two(c.t)}</b><span aria-hidden="true">→</span><span class="small">${two(c.tag)}${S.ln[c.id]?` · <b class="yes">✓ ${t().lifeOk}</b>`:''}</span></button>`).join('')}</div></section>`).join('')}</main>`;
 X.info=s=>{const c=ng[s.g];return`<div><p class="ask">${t().life} · ${two(c.tag)}</p><h1 class="lh">${two(c.t)}</h1></div><div class="lead">${c.info.map(x=>`<p>${rich(two(x))}</p>`).join('')}</div><div class="note"><b>${t().lifeD}</b>${rich(two(c.diff))}</div><div><h2>${t().lifeP}</h2><ul class="lines">${c.sid.map(i=>line(by[i])).join('')}</ul></div>${c.src?`<p class="small">${t().lifeC}: ${c.src}, ${when(c.d)}</p>`:''}<button class="big" data-a="next">${t().next}</button>`};
@@ -8680,7 +8692,10 @@ const doneN=()=>{const c=ng[ses.n],x=nextN();return`<div class="field"><div clas
 // after an ordinary lesson: the first unread topic that goes with it
 const lifeTip=k=>{const c=LN.find(c=>!S.ln[c.id]&&c.after.split(' ').includes(k));return c?`<article class="can"><span class="tag">${t().life}</span><h3>${two(c.t)}</h3><button class="ghost" style="text-align:center" data-a="life" data-v="${c.id}">${t().lifeGo} · ${t().lifeMin}</button></article>`:''};
 Object.assign(A,{life:v=>{hush();ses={q:[{k:'info',g:v},{k:'sit',g:v}],i:0,n:v,fresh:[],rev:[],seen:{},kn:[]};draw(1)},
-sit:v=>{const s=ses.q[ses.i],a=ng[s.g].a[s.c=+v];draw();document.querySelector('.foot .big').focus({preventScroll:true});document.getElementById('re').scrollIntoView({block:'nearest'});if(S.auto)speakAll([cut(a[0]).no,cut(a[1]).no])}});
+sit:v=>{const s=ses.q[ses.i],a=ng[s.g].a[s.c=+v];draw();const f=document.querySelector('.foot');f.querySelector('.big').focus({preventScroll:true});
+ // the reply must not lie under the button at the bottom. Its first line stays on the screen, however long it is
+ const r=document.getElementById('re').getBoundingClientRect(),d=Math.min(r.bottom+12-Math.min(f.getBoundingClientRect().top,innerHeight),r.top-70);if(d>0)scrollBy(0,d);
+ if(S.auto)speakAll([cut(a[0]).no,cut(a[1]).no])}});
 /* keep the place when a new version loads */
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({view,ses,chk,flv,filt,find,cl}));
 const boot=d=>{if(d&&d.view){view=d.view;filt=d.filt;find=d.find;flv=d.flv||0;chk=d.chk||null;cl=d.cl||'';ses=d.ses&&d.ses.q.every(s=>s.k==='talk'?D[s.d]:s.g?cg[s.g]||ng[s.g]:by[s.id])?d.ses:null}draw()};
